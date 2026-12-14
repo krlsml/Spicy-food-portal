@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block sidebar_extra %}
+<section class="foodlist">
+  <div class="search"><i data-lucide="search"></i><input id="foodSearch" placeholder="Search dishes..." autocomplete="off"></div>
+  <div class="chips" id="chips">
+    <button class="chip on" data-c="">All</button>
+    <button class="chip" data-c="Philippines">🇵🇭 Filipino</button>
+    <button class="chip" data-c="South Korea">🇰🇷 Korean</button>
+    <button class="chip" data-c="other">🌍 Other</button>
+  </div>
+  <div id="foods" class="foods"></div>
+  <button class="btn add" id="addFood"><i data-lucide="plus"></i>Add custom dish</button>
+</section>
+{% endblock %}
+{% block content %}
+<section id="homeView">
+  <div class="hero"><div><h1>Explore spicy food as a tree 🌳</h1>
+    <p>Search a Filipino or South Korean dish, expand its branches (Origin, Ingredients, Procedure), then generate a summary that is saved to your History.</p></div>
+    <img class="hero-logo" src="{{ url_for('static', filename='images/logo.png') }}" alt=""></div>
+  <h3>Try one</h3><div class="cards" id="homeCards"></div>
+</section>
+<section id="treeView" hidden>
+  <div class="grid">
+    <div class="card">
+      <div class="card-head"><h2 id="treeTitle"></h2>
+        <div class="tools">
+          <button class="icon-btn" id="zin" title="Zoom in"><i data-lucide="zoom-in"></i></button>
+          <button class="icon-btn" id="zout" title="Zoom out"><i data-lucide="zoom-out"></i></button>
+          <button class="icon-btn" id="zreset" title="Reset view"><i data-lucide="maximize"></i></button>
+          <button class="icon-btn" id="expAll" title="Expand all"><i data-lucide="chevrons-down"></i></button>
+          <button class="icon-btn" id="colAll" title="Collapse all"><i data-lucide="chevrons-up"></i></button>
+        </div></div>
+      <div class="legend"><span class="dot r"></span>Dish <span class="dot c"></span>Category <span class="dot s"></span>Detail <small id="nodeCount"></small></div>
+      <div class="tree-wrap" id="treeWrap"></div>
+    </div>
+    <div class="card info" id="info"></div>
+  </div>
+  <button class="btn big" id="genBtn"><i data-lucide="file-text"></i>Generate Food Summary</button>
+</section>
+<section id="summaryView" hidden></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/tree.js') }}"></script>{% endblock %}

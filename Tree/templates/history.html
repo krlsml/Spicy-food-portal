@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section id="listView">
+  <h1>Summary History</h1><p class="muted">Summaries you generated earlier. Stored in SQLite, so they stay after refresh or restart.</p>
+  <div class="search wide"><i data-lucide="search"></i><input id="hSearch" placeholder="Search previous summaries..."></div>
+  <div id="hList" class="hlist"></div>
+</section>
+<section id="summaryView" hidden></section>
+{% endblock %}
+{% block scripts %}
+<script>
+const hList=document.getElementById('hList');
+async function loadH(){
+  const q=document.getElementById('hSearch').value;
+  const rows=await api('/api/history?q='+encodeURIComponent(q));
+  hList.innerHTML=rows.length?rows.map(r=>`<div class="hrow"><img src="${esc(r.image)}" alt=""><div class="grow"><b>${esc(r.food_name)}</b><br><span class="muted">${esc(r.country)} · ${esc(r.generated_at)}</span></div>
+   <button class="btn sm" data-v="${r.id}"><i data-lucide="eye"></i>View</button><button class="btn sm danger" data-d="${r.id}"><i data-lucide="trash-2"></i></button></div>`).join('')
+   :'<div class="empty">No summaries yet. Open a dish and press <b>Generate Food Summary</b>.</div>';
+  lucide.createIcons();
+}
+hList.addEventListener('click',async e=>{
+  const v=e.target.closest('[data-v]'),d=e.target.closest('[data-d]');
+  if(v){const s=await api('/api/history/'+v.dataset.v);
+    showSummary(s,()=>{document.getElementById('summaryView').hidden=true;document.getElementById('listView').hidden=false;});
+    document.getElementById('listView').hidden=true;}
+  if(d&&await confirmBox('Delete this history record? This cannot be undone.')){
+    await api('/api/history/'+d.dataset.d,{method:'DELETE'});toast('Record deleted');loadH();}
+});
+document.getElementById('hSearch').addEventListener('input',loadH);
+loadH();
+</script>{% endblock %}

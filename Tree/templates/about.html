@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero"><div><h1>About Spicy Food Tree Portal</h1>
+<p>Spicy Food Tree Portal is an interactive educational platform that explores Filipino and South Korean spicy dishes through a tree-based information structure. It allows users to discover the origins, ingredients, and cooking procedures of different spicy foods through an organized and interactive visualization.</p></div><div class="hero-emoji">🌳</div></div>
+<div class="cards two">
+<div class="card"><h3><i data-lucide="book-open"></i> About the System</h3><p>Each dish is a tree: the dish is the root, with three branches (Origin, Ingredients, Procedure) that open into subcategories. The tree is generated from SQLite data at runtime.</p></div>
+<div class="card"><h3><i data-lucide="target"></i> Purpose and Objectives</h3><ul><li>Teach the culture behind spicy dishes</li><li>Demonstrate a linked list and a tree in Python</li><li>Make food knowledge easy to browse and revisit</li></ul></div>
+<div class="card"><h3><i data-lucide="sparkles"></i> Features and Functionality</h3><ul><li>Search and filter by country</li><li>Interactive SVG tree with zoom and expand/collapse</li><li>Generated summaries, print/PDF export</li><li>Persistent History, custom dishes (add, edit, delete)</li></ul></div>
+<div class="card"><h3><i data-lucide="globe"></i> Supported Food Cultures</h3><p>🇵🇭 Filipino: Bicol Express, Laing, Sisig, Adobo, Sinigang, Ginataang Seafood.<br>🇰🇷 South Korean: Tteokbokki, Buldak, Kimchi Jjigae, Sundubu Jjigae, Yukgaejang, Jjamppong.</p></div>
+<div class="card"><h3><i data-lucide="code-2"></i> Technologies Used</h3><p>Python, Flask, SQLite, HTML5, CSS3, JavaScript, SVG, Lucide icons, Inter font. Custom Singly Linked List (food catalog and history) and custom Tree Node (food hierarchy).</p></div>
+<div class="card"><h3><i data-lucide="user"></i> Developer Information</h3><p><b>Developer:</b> Your Name Here<br><b>Course / School:</b> Your Course and School<br><b>Contact:</b> your.email@example.com</p><small class="muted">Edit these lines in templates/about.html.</small></div>
+</div>
+{% endblock %}
